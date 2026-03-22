@@ -16,7 +16,7 @@
   "analysis_start_time": 6.8,
   "analysis_end_time": 16.150000000000002,
   "first_real_entry_time": null,
-  "first_real_entry_latency": null,
+  "first_real_entry_latency": 10.0,
   "number_of_entries": 0,
   "time_spent_inside": 0.0,
   "ring_events": [],
@@ -28,7 +28,9 @@
     "analysis_start_time_delta": 1.0,
     "result_end_time_subtract_s": 0.65,
     "min_state_change_duration": 0.25,
-    "missing_latency_fallback_subtract_s": 5.0
+    "missing_latency_fallback_subtract_s": 5.0,
+    "platform_reached_latency_fallback": 240.0,
+    "enable_first_real_entry_latency_fallback": true
   },
   "result_csv_match": {
     "recording": "Detour_trial 9_LH_m_n4.avi",

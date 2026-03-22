@@ -36,7 +36,19 @@ def _coerce_ring_events(value: Any) -> List[Any]:
     return value
 
 
-INPUT_PARAM_SPECS: Dict[str, Callable[[Any], Any]] = {
+def _coerce_bool(value: Any) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        normalized = value.strip().lower()
+        if normalized in {"1", "true", "yes", "on"}:
+            return True
+        if normalized in {"0", "false", "no", "off"}:
+            return False
+    raise TypeError("expected a boolean value")
+
+
+SCRIPT_PARAM_TYPES: Dict[str, Callable[[Any], Any]] = {
     "time_col": str,
     "inside_col": str,
     "release_time_delta": float,
@@ -44,6 +56,8 @@ INPUT_PARAM_SPECS: Dict[str, Callable[[Any], Any]] = {
     "result_end_time_subtract_s": float,
     "min_state_change_duration": float,
     "missing_latency_fallback_subtract_s": float,
+    "platform_reached_latency_fallback": float,
+    "enable_first_real_entry_latency_fallback": _coerce_bool,
 }
 
 CALCULATION_OVERRIDE_SPECS: Dict[str, Callable[[Any], Any]] = {
@@ -424,6 +438,8 @@ def process_csv(
     result_end_time_subtract_s: float,
     min_state_change_duration: float,
     missing_latency_fallback_subtract_s: float,
+    platform_reached_latency_fallback: float,
+    enable_first_real_entry_latency_fallback: bool,
     calculation_overrides: Optional[Dict[str, Any]] = None,
     sidecar_path: Optional[str] = None,
 ) -> dict[str, Any]:
@@ -565,10 +581,16 @@ def process_csv(
         applied=applied_calculation_overrides,
     )
 
+    platform_reached_latency_used_fallback = False
     if release_time is None or platform_reached_time is None:
         platform_reached_latency = None
     else:
         platform_reached_latency = float(platform_reached_time - release_time)
+
+    if platform_reached_latency is None:
+        platform_reached_latency = float(platform_reached_latency_fallback)
+        platform_reached_latency_used_fallback = True
+
     platform_reached_latency = _apply_calculation_override(
         "platform_reached_latency",
         platform_reached_latency,
@@ -594,6 +616,22 @@ def process_csv(
         if first_real_entry_time is not None and analysis_start_time is not None
         else None
     )
+
+    if (
+        first_real_entry_latency is None
+        and enable_first_real_entry_latency_fallback
+        and analysis_start_time is not None
+    ):
+        if platform_reached_time is not None:
+            first_real_entry_latency = float(
+                platform_reached_time - analysis_start_time
+            )
+        elif release_time is not None and platform_reached_latency is not None:
+            fallback_platform_reached_time = float(release_time + platform_reached_latency)
+            first_real_entry_latency = float(
+                fallback_platform_reached_time - analysis_start_time
+            )
+
     first_real_entry_latency = _apply_calculation_override(
         "first_real_entry_latency",
         first_real_entry_latency,
@@ -603,6 +641,8 @@ def process_csv(
 
     if "platform_reached_latency" in calculation_overrides:
         latency_source = "override_platform_reached_latency"
+    elif platform_reached_latency_used_fallback:
+        latency_source = "fallback_platform_reached_latency"
     elif release_time is None:
         if "release_time" in calculation_overrides or "drop_time" in calculation_overrides:
             latency_source = "unavailable_no_release_time"
@@ -655,6 +695,12 @@ def process_csv(
             "min_state_change_duration": float(min_state_change_duration),
             "missing_latency_fallback_subtract_s": float(
                 missing_latency_fallback_subtract_s
+            ),
+            "platform_reached_latency_fallback": float(
+                platform_reached_latency_fallback
+            ),
+            "enable_first_real_entry_latency_fallback": bool(
+                enable_first_real_entry_latency_fallback
             ),
         },
         "result_csv_match": {
@@ -739,6 +785,31 @@ def main() -> int:
         ),
     )
     parser.add_argument(
+        "--platform-reached-latency-fallback",
+        type=float,
+        default=240.0,
+        help=(
+            "Fallback value for platform_reached_latency when the final latency "
+            "cannot be computed (default: 240.0)."
+        ),
+    )
+    parser.add_argument(
+        "--enable-first-real-entry-latency-fallback",
+        dest="enable_first_real_entry_latency_fallback",
+        action="store_true",
+        help=(
+            "If first_real_entry_latency is missing, fallback to "
+            "(platform_reached_time - analysis_start_time). Enabled by default."
+        ),
+    )
+    parser.add_argument(
+        "--disable-first-real-entry-latency-fallback",
+        dest="enable_first_real_entry_latency_fallback",
+        action="store_false",
+        help="Disable fallback calculation for first_real_entry_latency.",
+    )
+    parser.set_defaults(enable_first_real_entry_latency_fallback=True)
+    parser.add_argument(
         "--csv-pattern",
         type=str,
         default="*.csv",
@@ -781,7 +852,7 @@ def main() -> int:
     failures = 0
     processed = 0
     base_process_params = {
-        key: getattr(args, key) for key in INPUT_PARAM_SPECS
+        key: getattr(args, key) for key in SCRIPT_PARAM_TYPES
     }
 
     for csv_path in trial_csvs:
@@ -793,7 +864,7 @@ def main() -> int:
             sidecar_config = _load_sidecar_config(csv_path)
             input_overrides = _coerce_named_values(
                 sidecar_config["input"],
-                allowed_specs=INPUT_PARAM_SPECS,
+                allowed_specs=SCRIPT_PARAM_TYPES,
                 source_path=sidecar_config["path"],
                 section_name="input",
             )
