@@ -1,0 +1,47 @@
+{
+  "file": "Detour_trial 3_LH_m_n7.csv",
+  "trial": 3,
+  "rat": 7,
+  "group": "LH",
+  "key": "LH_03_07",
+  "csv_path": "C:\\Users\\jakub\\szczury\\nagrania\\LH\\Dzien_1_ bez przegrody\\Detour_trial 3_LH_m_n7.csv",
+  "avi_path": "C:\\Users\\jakub\\szczury\\nagrania\\LH\\Dzien_1_ bez przegrody\\Detour_trial 3_LH_m_n7.avi",
+  "platform_reached_latency": 8.88,
+  "platform_reached_latency_source": "end_time_minus_release_time",
+  "platform_reached_time": 13.48,
+  "platform_reached_latency_from_first_entry": 7.880000000000001,
+  "last_frame_time": 20.4,
+  "drop_time": 3.6,
+  "release_time": 4.6,
+  "analysis_start_time": 5.6,
+  "analysis_end_time": 12.83,
+  "first_real_entry_time": 5.6,
+  "first_real_entry_latency": 0.0,
+  "number_of_entries": 1,
+  "time_spent_inside": 3.12,
+  "ring_events": [
+    {
+      "event_type": "enter",
+      "time": 5.6
+    },
+    {
+      "event_type": "leave",
+      "time": 8.72
+    }
+  ],
+  "units": "seconds_from_video_start",
+  "parameters": {
+    "time_column": "time_s",
+    "inside_column": "inside_ring",
+    "release_time_delta": 1.0,
+    "analysis_start_time_delta": 1.0,
+    "result_end_time_subtract_s": 0.65,
+    "min_state_change_duration": 0.25,
+    "missing_latency_fallback_subtract_s": 5.0
+  },
+  "result_csv_match": {
+    "recording": "Detour_trial 3_LH_m_n7.avi",
+    "end_time": 13.48,
+    "__source_result_csv": "C:\\Users\\jakub\\szczury\\nagrania\\result_6.csv"
+  }
+}

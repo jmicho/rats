@@ -1,0 +1,151 @@
+{
+  "file": "Detour_trial 1_wild_m_n14.csv",
+  "trial": 1,
+  "rat": 14,
+  "group": "wild",
+  "key": "wild_01_14",
+  "csv_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Bez przegrody\\2014-11-03\\Detour_trial 1_wild_m_n14.csv",
+  "avi_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Bez przegrody\\2014-11-03\\Detour_trial 1_wild_m_n14.avi",
+  "platform_reached_latency": 186.12,
+  "platform_reached_latency_source": "end_time_minus_release_time",
+  "platform_reached_time": 192.68,
+  "platform_reached_latency_from_first_entry": 183.6,
+  "last_frame_time": 201.08,
+  "drop_time": 5.56,
+  "release_time": 6.56,
+  "analysis_start_time": 7.56,
+  "analysis_end_time": 192.03,
+  "first_real_entry_time": 9.08,
+  "first_real_entry_latency": 1.5200000000000005,
+  "number_of_entries": 14,
+  "time_spent_inside": 154.11999999999998,
+  "ring_events": [
+    {
+      "event_type": "enter",
+      "time": 9.08
+    },
+    {
+      "event_type": "leave",
+      "time": 41.76
+    },
+    {
+      "event_type": "enter",
+      "time": 44.72
+    },
+    {
+      "event_type": "leave",
+      "time": 58.08
+    },
+    {
+      "event_type": "enter",
+      "time": 58.36
+    },
+    {
+      "event_type": "leave",
+      "time": 74.72
+    },
+    {
+      "event_type": "enter",
+      "time": 75.92
+    },
+    {
+      "event_type": "leave",
+      "time": 85.52
+    },
+    {
+      "event_type": "enter",
+      "time": 86.84
+    },
+    {
+      "event_type": "leave",
+      "time": 99.96
+    },
+    {
+      "event_type": "enter",
+      "time": 101.96
+    },
+    {
+      "event_type": "leave",
+      "time": 114.32
+    },
+    {
+      "event_type": "enter",
+      "time": 116.76
+    },
+    {
+      "event_type": "leave",
+      "time": 120.2
+    },
+    {
+      "event_type": "enter",
+      "time": 121.52
+    },
+    {
+      "event_type": "leave",
+      "time": 143.2
+    },
+    {
+      "event_type": "enter",
+      "time": 143.56
+    },
+    {
+      "event_type": "leave",
+      "time": 144.16
+    },
+    {
+      "event_type": "enter",
+      "time": 147.04
+    },
+    {
+      "event_type": "leave",
+      "time": 151.08
+    },
+    {
+      "event_type": "enter",
+      "time": 151.84
+    },
+    {
+      "event_type": "leave",
+      "time": 158.8
+    },
+    {
+      "event_type": "enter",
+      "time": 160.0
+    },
+    {
+      "event_type": "leave",
+      "time": 162.16
+    },
+    {
+      "event_type": "enter",
+      "time": 169.68
+    },
+    {
+      "event_type": "leave",
+      "time": 174.68
+    },
+    {
+      "event_type": "enter",
+      "time": 176.08
+    },
+    {
+      "event_type": "leave",
+      "time": 188.84
+    }
+  ],
+  "units": "seconds_from_video_start",
+  "parameters": {
+    "time_column": "time_s",
+    "inside_column": "inside_ring",
+    "release_time_delta": 1.0,
+    "analysis_start_time_delta": 1.0,
+    "result_end_time_subtract_s": 0.65,
+    "min_state_change_duration": 0.25,
+    "missing_latency_fallback_subtract_s": 5.0
+  },
+  "result_csv_match": {
+    "recording": "Detour_trial 1_wild_m_n14.avi",
+    "end_time": 192.68,
+    "__source_result_csv": "C:\\Users\\jakub\\szczury\\nagrania\\result_1.csv"
+  }
+}

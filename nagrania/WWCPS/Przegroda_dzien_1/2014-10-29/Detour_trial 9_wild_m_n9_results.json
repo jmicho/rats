@@ -1,0 +1,79 @@
+{
+  "file": "Detour_trial 9_wild_m_n9.csv",
+  "trial": 9,
+  "rat": 9,
+  "group": "wild",
+  "key": "wild_09_09",
+  "csv_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Przegroda_dzien_1\\2014-10-29\\Detour_trial 9_wild_m_n9.csv",
+  "avi_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Przegroda_dzien_1\\2014-10-29\\Detour_trial 9_wild_m_n9.avi",
+  "platform_reached_latency": 40.959999999999994,
+  "platform_reached_latency_source": "end_time_minus_release_time",
+  "platform_reached_time": 49.08,
+  "platform_reached_latency_from_first_entry": 36.4,
+  "last_frame_time": 69.64,
+  "drop_time": 7.12,
+  "release_time": 8.120000000000001,
+  "analysis_start_time": 9.120000000000001,
+  "analysis_end_time": 48.43,
+  "first_real_entry_time": 12.68,
+  "first_real_entry_latency": 3.5599999999999987,
+  "number_of_entries": 5,
+  "time_spent_inside": 21.440000000000012,
+  "ring_events": [
+    {
+      "event_type": "enter",
+      "time": 12.68
+    },
+    {
+      "event_type": "leave",
+      "time": 14.6
+    },
+    {
+      "event_type": "enter",
+      "time": 15.56
+    },
+    {
+      "event_type": "leave",
+      "time": 17.32
+    },
+    {
+      "event_type": "enter",
+      "time": 20.28
+    },
+    {
+      "event_type": "leave",
+      "time": 24.64
+    },
+    {
+      "event_type": "enter",
+      "time": 26.44
+    },
+    {
+      "event_type": "leave",
+      "time": 36.36
+    },
+    {
+      "event_type": "enter",
+      "time": 43.76
+    },
+    {
+      "event_type": "leave",
+      "time": 47.24
+    }
+  ],
+  "units": "seconds_from_video_start",
+  "parameters": {
+    "time_column": "time_s",
+    "inside_column": "inside_ring",
+    "release_time_delta": 1.0,
+    "analysis_start_time_delta": 1.0,
+    "result_end_time_subtract_s": 0.65,
+    "min_state_change_duration": 0.25,
+    "missing_latency_fallback_subtract_s": 5.0
+  },
+  "result_csv_match": {
+    "recording": "Detour_trial 9_wild_m_n9.avi",
+    "end_time": 49.08,
+    "__source_result_csv": "C:\\Users\\jakub\\szczury\\nagrania\\result_2.csv"
+  }
+}

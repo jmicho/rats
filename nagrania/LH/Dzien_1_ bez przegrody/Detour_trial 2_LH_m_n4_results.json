@@ -1,0 +1,95 @@
+{
+  "file": "Detour_trial 2_LH_m_n4.csv",
+  "trial": 2,
+  "rat": 4,
+  "group": "LH",
+  "key": "LH_02_04",
+  "csv_path": "C:\\Users\\jakub\\szczury\\nagrania\\LH\\Dzien_1_ bez przegrody\\Detour_trial 2_LH_m_n4.csv",
+  "avi_path": "C:\\Users\\jakub\\szczury\\nagrania\\LH\\Dzien_1_ bez przegrody\\Detour_trial 2_LH_m_n4.avi",
+  "platform_reached_latency": 42.24,
+  "platform_reached_latency_source": "end_time_minus_release_time",
+  "platform_reached_time": 47.92,
+  "platform_reached_latency_from_first_entry": 41.24,
+  "last_frame_time": 67.52,
+  "drop_time": 4.68,
+  "release_time": 5.68,
+  "analysis_start_time": 6.68,
+  "analysis_end_time": 47.27,
+  "first_real_entry_time": 6.68,
+  "first_real_entry_latency": 0.0,
+  "number_of_entries": 7,
+  "time_spent_inside": 23.360000000000007,
+  "ring_events": [
+    {
+      "event_type": "enter",
+      "time": 6.68
+    },
+    {
+      "event_type": "leave",
+      "time": 9.12
+    },
+    {
+      "event_type": "enter",
+      "time": 10.04
+    },
+    {
+      "event_type": "leave",
+      "time": 11.36
+    },
+    {
+      "event_type": "enter",
+      "time": 14.36
+    },
+    {
+      "event_type": "leave",
+      "time": 16.4
+    },
+    {
+      "event_type": "enter",
+      "time": 19.76
+    },
+    {
+      "event_type": "leave",
+      "time": 22.84
+    },
+    {
+      "event_type": "enter",
+      "time": 23.88
+    },
+    {
+      "event_type": "leave",
+      "time": 27.48
+    },
+    {
+      "event_type": "enter",
+      "time": 29.76
+    },
+    {
+      "event_type": "leave",
+      "time": 38.96
+    },
+    {
+      "event_type": "enter",
+      "time": 40.64
+    },
+    {
+      "event_type": "leave",
+      "time": 42.32
+    }
+  ],
+  "units": "seconds_from_video_start",
+  "parameters": {
+    "time_column": "time_s",
+    "inside_column": "inside_ring",
+    "release_time_delta": 1.0,
+    "analysis_start_time_delta": 1.0,
+    "result_end_time_subtract_s": 0.65,
+    "min_state_change_duration": 0.25,
+    "missing_latency_fallback_subtract_s": 5.0
+  },
+  "result_csv_match": {
+    "recording": "Detour_trial 2_LH_m_n4.avi",
+    "end_time": 47.92,
+    "__source_result_csv": "C:\\Users\\jakub\\szczury\\nagrania\\result_6.csv"
+  }
+}

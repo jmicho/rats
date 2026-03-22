@@ -1,0 +1,87 @@
+{
+  "file": "Detour_trial 4_LH_m_n7.csv",
+  "trial": 4,
+  "rat": 7,
+  "group": "LH",
+  "key": "LH_04_07",
+  "csv_path": "C:\\Users\\jakub\\szczury\\nagrania\\LH\\Dzien_1_ bez przegrody\\Detour_trial 4_LH_m_n7.csv",
+  "avi_path": "C:\\Users\\jakub\\szczury\\nagrania\\LH\\Dzien_1_ bez przegrody\\Detour_trial 4_LH_m_n7.avi",
+  "platform_reached_latency": 32.76,
+  "platform_reached_latency_source": "end_time_minus_release_time",
+  "platform_reached_time": 40.08,
+  "platform_reached_latency_from_first_entry": 31.759999999999998,
+  "last_frame_time": 49.4,
+  "drop_time": 6.32,
+  "release_time": 7.32,
+  "analysis_start_time": 8.32,
+  "analysis_end_time": 39.43,
+  "first_real_entry_time": 8.32,
+  "first_real_entry_latency": 0.0,
+  "number_of_entries": 6,
+  "time_spent_inside": 16.880000000000003,
+  "ring_events": [
+    {
+      "event_type": "enter",
+      "time": 8.32
+    },
+    {
+      "event_type": "leave",
+      "time": 9.72
+    },
+    {
+      "event_type": "enter",
+      "time": 10.16
+    },
+    {
+      "event_type": "leave",
+      "time": 13.2
+    },
+    {
+      "event_type": "enter",
+      "time": 13.8
+    },
+    {
+      "event_type": "leave",
+      "time": 20.96
+    },
+    {
+      "event_type": "enter",
+      "time": 22.52
+    },
+    {
+      "event_type": "leave",
+      "time": 24.56
+    },
+    {
+      "event_type": "enter",
+      "time": 26.24
+    },
+    {
+      "event_type": "leave",
+      "time": 27.88
+    },
+    {
+      "event_type": "enter",
+      "time": 35.2
+    },
+    {
+      "event_type": "leave",
+      "time": 36.8
+    }
+  ],
+  "units": "seconds_from_video_start",
+  "parameters": {
+    "time_column": "time_s",
+    "inside_column": "inside_ring",
+    "release_time_delta": 1.0,
+    "analysis_start_time_delta": 1.0,
+    "result_end_time_subtract_s": 0.65,
+    "min_state_change_duration": 0.25,
+    "missing_latency_fallback_subtract_s": 5.0
+  },
+  "result_csv_match": {
+    "recording": "Detour_trial 4_LH_m_n7.avi",
+    "end_time": 40.08,
+    "__source_result_csv": "C:\\Users\\jakub\\szczury\\nagrania\\result_6.csv"
+  }
+}

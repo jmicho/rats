@@ -1,0 +1,4 @@
+*.avi
+*.xls
+*.xlsx
+__pycache__/

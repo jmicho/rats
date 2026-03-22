@@ -1,0 +1,87 @@
+{
+  "file": "Detour_trial 3_wild_m_n8.csv",
+  "trial": 3,
+  "rat": 8,
+  "group": "wild",
+  "key": "wild_03_08",
+  "csv_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Bez przegrody\\2014-10-29\\Detour_trial 3_wild_m_n8.csv",
+  "avi_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Bez przegrody\\2014-10-29\\Detour_trial 3_wild_m_n8.avi",
+  "platform_reached_latency": 62.120000000000005,
+  "platform_reached_latency_source": "end_time_minus_release_time",
+  "platform_reached_time": 70.68,
+  "platform_reached_latency_from_first_entry": 56.040000000000006,
+  "last_frame_time": 92.04,
+  "drop_time": 7.56,
+  "release_time": 8.559999999999999,
+  "analysis_start_time": 9.559999999999999,
+  "analysis_end_time": 70.03,
+  "first_real_entry_time": 14.64,
+  "first_real_entry_latency": 5.080000000000002,
+  "number_of_entries": 6,
+  "time_spent_inside": 17.360000000000007,
+  "ring_events": [
+    {
+      "event_type": "enter",
+      "time": 14.64
+    },
+    {
+      "event_type": "leave",
+      "time": 16.8
+    },
+    {
+      "event_type": "enter",
+      "time": 21.12
+    },
+    {
+      "event_type": "leave",
+      "time": 22.72
+    },
+    {
+      "event_type": "enter",
+      "time": 28.28
+    },
+    {
+      "event_type": "leave",
+      "time": 31.36
+    },
+    {
+      "event_type": "enter",
+      "time": 42.16
+    },
+    {
+      "event_type": "leave",
+      "time": 46.16
+    },
+    {
+      "event_type": "enter",
+      "time": 51.64
+    },
+    {
+      "event_type": "leave",
+      "time": 54.88
+    },
+    {
+      "event_type": "enter",
+      "time": 61.84
+    },
+    {
+      "event_type": "leave",
+      "time": 65.12
+    }
+  ],
+  "units": "seconds_from_video_start",
+  "parameters": {
+    "time_column": "time_s",
+    "inside_column": "inside_ring",
+    "release_time_delta": 1.0,
+    "analysis_start_time_delta": 1.0,
+    "result_end_time_subtract_s": 0.65,
+    "min_state_change_duration": 0.25,
+    "missing_latency_fallback_subtract_s": 5.0
+  },
+  "result_csv_match": {
+    "recording": "Detour_trial 3_wild_m_n8.avi",
+    "end_time": 70.68,
+    "__source_result_csv": "C:\\Users\\jakub\\szczury\\nagrania\\result_1.csv"
+  }
+}

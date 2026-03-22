@@ -1,0 +1,79 @@
+{
+  "file": "Detour_trial 1_wild_m_n12.csv",
+  "trial": 1,
+  "rat": 12,
+  "group": "wild",
+  "key": "wild_01_12",
+  "csv_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Bez przegrody\\2014-11-03\\Detour_trial 1_wild_m_n12.csv",
+  "avi_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Bez przegrody\\2014-11-03\\Detour_trial 1_wild_m_n12.avi",
+  "platform_reached_latency": 73.96,
+  "platform_reached_latency_source": "end_time_minus_release_time",
+  "platform_reached_time": 82.96,
+  "platform_reached_latency_from_first_entry": 72.96,
+  "last_frame_time": 97.44,
+  "drop_time": 8.0,
+  "release_time": 9.0,
+  "analysis_start_time": 10.0,
+  "analysis_end_time": 82.30999999999999,
+  "first_real_entry_time": 10.0,
+  "first_real_entry_latency": 0.0,
+  "number_of_entries": 5,
+  "time_spent_inside": 61.32,
+  "ring_events": [
+    {
+      "event_type": "enter",
+      "time": 10.0
+    },
+    {
+      "event_type": "leave",
+      "time": 48.6
+    },
+    {
+      "event_type": "enter",
+      "time": 49.04
+    },
+    {
+      "event_type": "leave",
+      "time": 51.96
+    },
+    {
+      "event_type": "enter",
+      "time": 55.6
+    },
+    {
+      "event_type": "leave",
+      "time": 61.04
+    },
+    {
+      "event_type": "enter",
+      "time": 61.68
+    },
+    {
+      "event_type": "leave",
+      "time": 71.24
+    },
+    {
+      "event_type": "enter",
+      "time": 73.4
+    },
+    {
+      "event_type": "leave",
+      "time": 78.2
+    }
+  ],
+  "units": "seconds_from_video_start",
+  "parameters": {
+    "time_column": "time_s",
+    "inside_column": "inside_ring",
+    "release_time_delta": 1.0,
+    "analysis_start_time_delta": 1.0,
+    "result_end_time_subtract_s": 0.65,
+    "min_state_change_duration": 0.25,
+    "missing_latency_fallback_subtract_s": 5.0
+  },
+  "result_csv_match": {
+    "recording": "Detour_trial 1_wild_m_n12.avi",
+    "end_time": 82.96,
+    "__source_result_csv": "C:\\Users\\jakub\\szczury\\nagrania\\result_1.csv"
+  }
+}

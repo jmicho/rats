@@ -1,0 +1,55 @@
+{
+  "file": "Detour_trial 11_wild_m_n4.csv",
+  "trial": 11,
+  "rat": 4,
+  "group": "wild",
+  "key": "wild_11_04",
+  "csv_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Przegroda_dzien_1\\2014-10-29\\Detour_trial 11_wild_m_n4.csv",
+  "avi_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Przegroda_dzien_1\\2014-10-29\\Detour_trial 11_wild_m_n4.avi",
+  "platform_reached_latency": 65.68,
+  "platform_reached_latency_source": "end_time_minus_release_time",
+  "platform_reached_time": 72.64,
+  "platform_reached_latency_from_first_entry": 62.04,
+  "last_frame_time": 98.84,
+  "drop_time": 5.96,
+  "release_time": 6.96,
+  "analysis_start_time": 7.96,
+  "analysis_end_time": 71.99,
+  "first_real_entry_time": 10.6,
+  "first_real_entry_latency": 2.6399999999999997,
+  "number_of_entries": 2,
+  "time_spent_inside": 49.71999999999999,
+  "ring_events": [
+    {
+      "event_type": "enter",
+      "time": 10.6
+    },
+    {
+      "event_type": "leave",
+      "time": 45.2
+    },
+    {
+      "event_type": "enter",
+      "time": 53.64
+    },
+    {
+      "event_type": "leave",
+      "time": 68.76
+    }
+  ],
+  "units": "seconds_from_video_start",
+  "parameters": {
+    "time_column": "time_s",
+    "inside_column": "inside_ring",
+    "release_time_delta": 1.0,
+    "analysis_start_time_delta": 1.0,
+    "result_end_time_subtract_s": 0.65,
+    "min_state_change_duration": 0.25,
+    "missing_latency_fallback_subtract_s": 5.0
+  },
+  "result_csv_match": {
+    "recording": "Detour_trial 11_wild_m_n4.avi",
+    "end_time": 72.64,
+    "__source_result_csv": "C:\\Users\\jakub\\szczury\\nagrania\\result_2.csv"
+  }
+}

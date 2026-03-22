@@ -1,0 +1,71 @@
+{
+  "file": "Detour_trial 7_wild_m_n13.csv",
+  "trial": 7,
+  "rat": 13,
+  "group": "wild",
+  "key": "wild_07_13",
+  "csv_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Przegroda_dzien_1\\2014-11-03\\Detour_trial 7_wild_m_n13.csv",
+  "avi_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Przegroda_dzien_1\\2014-11-03\\Detour_trial 7_wild_m_n13.avi",
+  "platform_reached_latency": 82.11999999999999,
+  "platform_reached_latency_source": "end_time_minus_release_time",
+  "platform_reached_time": 90.24,
+  "platform_reached_latency_from_first_entry": 79.44,
+  "last_frame_time": 99.92,
+  "drop_time": 7.12,
+  "release_time": 8.120000000000001,
+  "analysis_start_time": 9.120000000000001,
+  "analysis_end_time": 89.58999999999999,
+  "first_real_entry_time": 10.8,
+  "first_real_entry_latency": 1.6799999999999997,
+  "number_of_entries": 4,
+  "time_spent_inside": 47.679999999999986,
+  "ring_events": [
+    {
+      "event_type": "enter",
+      "time": 10.8
+    },
+    {
+      "event_type": "leave",
+      "time": 45.0
+    },
+    {
+      "event_type": "enter",
+      "time": 54.08
+    },
+    {
+      "event_type": "leave",
+      "time": 60.16
+    },
+    {
+      "event_type": "enter",
+      "time": 70.88
+    },
+    {
+      "event_type": "leave",
+      "time": 74.24
+    },
+    {
+      "event_type": "enter",
+      "time": 82.52
+    },
+    {
+      "event_type": "leave",
+      "time": 86.56
+    }
+  ],
+  "units": "seconds_from_video_start",
+  "parameters": {
+    "time_column": "time_s",
+    "inside_column": "inside_ring",
+    "release_time_delta": 1.0,
+    "analysis_start_time_delta": 1.0,
+    "result_end_time_subtract_s": 0.65,
+    "min_state_change_duration": 0.25,
+    "missing_latency_fallback_subtract_s": 5.0
+  },
+  "result_csv_match": {
+    "recording": "Detour_trial 7_wild_m_n13.avi",
+    "end_time": 90.24,
+    "__source_result_csv": "C:\\Users\\jakub\\szczury\\nagrania\\result_2.csv"
+  }
+}

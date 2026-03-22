@@ -1,0 +1,13 @@
+{
+  "inner_ellipse": { "x": 164, "y": 47, "w": 387, "h": 426 },
+  "outer_ellipse": { "x": 140, "y": 20, "w": 435, "h": 480 },
+  "masks": [
+  ],
+  "threshold": 116,
+  "area_threshold": 250,
+  "filter": {
+    "order": 2,
+    "cutoff_hz": 2.0
+  },
+  "x_scale": 1.1015
+}

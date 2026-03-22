@@ -1,0 +1,87 @@
+{
+  "file": "Detour_trial 1_LH_m_n2.csv",
+  "trial": 1,
+  "rat": 2,
+  "group": "LH",
+  "key": "LH_01_02",
+  "csv_path": "C:\\Users\\jakub\\szczury\\nagrania\\LH\\Dzien_1_ bez przegrody\\Detour_trial 1_LH_m_n2.csv",
+  "avi_path": "C:\\Users\\jakub\\szczury\\nagrania\\LH\\Dzien_1_ bez przegrody\\Detour_trial 1_LH_m_n2.avi",
+  "platform_reached_latency": 59.31999999999999,
+  "platform_reached_latency_source": "end_time_minus_release_time",
+  "platform_reached_time": 66.32,
+  "platform_reached_latency_from_first_entry": 58.31999999999999,
+  "last_frame_time": 69.68,
+  "drop_time": 6.0,
+  "release_time": 7.0,
+  "analysis_start_time": 8.0,
+  "analysis_end_time": 65.66999999999999,
+  "first_real_entry_time": 8.0,
+  "first_real_entry_latency": 0.0,
+  "number_of_entries": 6,
+  "time_spent_inside": 45.440000000000005,
+  "ring_events": [
+    {
+      "event_type": "enter",
+      "time": 8.0
+    },
+    {
+      "event_type": "leave",
+      "time": 9.76
+    },
+    {
+      "event_type": "enter",
+      "time": 10.04
+    },
+    {
+      "event_type": "leave",
+      "time": 10.64
+    },
+    {
+      "event_type": "enter",
+      "time": 12.2
+    },
+    {
+      "event_type": "leave",
+      "time": 16.64
+    },
+    {
+      "event_type": "enter",
+      "time": 17.08
+    },
+    {
+      "event_type": "leave",
+      "time": 31.56
+    },
+    {
+      "event_type": "enter",
+      "time": 33.08
+    },
+    {
+      "event_type": "leave",
+      "time": 53.24
+    },
+    {
+      "event_type": "enter",
+      "time": 55.16
+    },
+    {
+      "event_type": "leave",
+      "time": 59.16
+    }
+  ],
+  "units": "seconds_from_video_start",
+  "parameters": {
+    "time_column": "time_s",
+    "inside_column": "inside_ring",
+    "release_time_delta": 1.0,
+    "analysis_start_time_delta": 1.0,
+    "result_end_time_subtract_s": 0.65,
+    "min_state_change_duration": 0.25,
+    "missing_latency_fallback_subtract_s": 5.0
+  },
+  "result_csv_match": {
+    "recording": "Detour_trial 1_LH_m_n2.avi",
+    "end_time": 66.32,
+    "__source_result_csv": "C:\\Users\\jakub\\szczury\\nagrania\\result_6.csv"
+  }
+}

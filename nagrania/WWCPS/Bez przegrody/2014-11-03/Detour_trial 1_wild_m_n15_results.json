@@ -1,0 +1,111 @@
+{
+  "file": "Detour_trial 1_wild_m_n15.csv",
+  "trial": 1,
+  "rat": 15,
+  "group": "wild",
+  "key": "wild_01_15",
+  "csv_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Bez przegrody\\2014-11-03\\Detour_trial 1_wild_m_n15.csv",
+  "avi_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Bez przegrody\\2014-11-03\\Detour_trial 1_wild_m_n15.avi",
+  "platform_reached_latency": 105.88,
+  "platform_reached_latency_source": "end_time_minus_release_time",
+  "platform_reached_time": 114.72,
+  "platform_reached_latency_from_first_entry": 104.88,
+  "last_frame_time": 124.88,
+  "drop_time": 7.84,
+  "release_time": 8.84,
+  "analysis_start_time": 9.84,
+  "analysis_end_time": 114.07,
+  "first_real_entry_time": 9.84,
+  "first_real_entry_latency": 0.0,
+  "number_of_entries": 9,
+  "time_spent_inside": 84.03999999999999,
+  "ring_events": [
+    {
+      "event_type": "enter",
+      "time": 9.84
+    },
+    {
+      "event_type": "leave",
+      "time": 43.8
+    },
+    {
+      "event_type": "enter",
+      "time": 44.24
+    },
+    {
+      "event_type": "leave",
+      "time": 45.68
+    },
+    {
+      "event_type": "enter",
+      "time": 46.56
+    },
+    {
+      "event_type": "leave",
+      "time": 49.08
+    },
+    {
+      "event_type": "enter",
+      "time": 51.08
+    },
+    {
+      "event_type": "leave",
+      "time": 68.84
+    },
+    {
+      "event_type": "enter",
+      "time": 70.92
+    },
+    {
+      "event_type": "leave",
+      "time": 72.28
+    },
+    {
+      "event_type": "enter",
+      "time": 75.2
+    },
+    {
+      "event_type": "leave",
+      "time": 82.44
+    },
+    {
+      "event_type": "enter",
+      "time": 85.32
+    },
+    {
+      "event_type": "leave",
+      "time": 99.4
+    },
+    {
+      "event_type": "enter",
+      "time": 100.16
+    },
+    {
+      "event_type": "leave",
+      "time": 102.64
+    },
+    {
+      "event_type": "enter",
+      "time": 105.28
+    },
+    {
+      "event_type": "leave",
+      "time": 108.48
+    }
+  ],
+  "units": "seconds_from_video_start",
+  "parameters": {
+    "time_column": "time_s",
+    "inside_column": "inside_ring",
+    "release_time_delta": 1.0,
+    "analysis_start_time_delta": 1.0,
+    "result_end_time_subtract_s": 0.65,
+    "min_state_change_duration": 0.25,
+    "missing_latency_fallback_subtract_s": 5.0
+  },
+  "result_csv_match": {
+    "recording": "Detour_trial 1_wild_m_n15.avi",
+    "end_time": 114.72,
+    "__source_result_csv": "C:\\Users\\jakub\\szczury\\nagrania\\result_1.csv"
+  }
+}
