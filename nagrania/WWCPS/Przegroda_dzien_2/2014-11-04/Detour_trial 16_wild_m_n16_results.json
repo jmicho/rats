@@ -14,15 +14,19 @@
   "drop_time": 6.4,
   "release_time": 7.4,
   "analysis_start_time": 8.4,
-  "analysis_end_time": 15.559999999999999,
+  "analysis_end_time": 20.56,
   "first_real_entry_time": 15.44,
   "first_real_entry_latency": 7.039999999999999,
   "number_of_entries": 1,
-  "time_spent_inside": 0.11999999999999922,
+  "time_spent_inside": 2.839999999999998,
   "ring_events": [
     {
       "event_type": "enter",
       "time": 15.44
+    },
+    {
+      "event_type": "leave",
+      "time": 18.28
     }
   ],
   "units": "seconds_from_video_start",
@@ -33,11 +37,17 @@
     "analysis_start_time_delta": 1.0,
     "result_end_time_subtract_s": 0.65,
     "min_state_change_duration": 0.25,
-    "missing_latency_fallback_subtract_s": 5.0
+    "missing_latency_fallback_subtract_s": 0.0
   },
   "result_csv_match": {
     "recording": "Detour_trial 16_wild_m_n16.avi",
     "end_time": null,
     "__source_result_csv": "C:\\Users\\jakub\\szczury\\nagrania\\result_3.csv"
+  },
+  "sidecar_json_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Przegroda_dzien_2\\2014-11-04\\Detour_trial 16_wild_m_n16.json",
+  "sidecar_calculation_overrides": {},
+  "applied_calculation_overrides": {},
+  "sidecar_input_overrides": {
+    "missing_latency_fallback_subtract_s": 0.0
   }
 }

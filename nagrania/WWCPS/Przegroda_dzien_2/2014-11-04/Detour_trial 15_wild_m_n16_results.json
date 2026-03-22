@@ -6,14 +6,14 @@
   "key": "wild_15_16",
   "csv_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Przegroda_dzien_2\\2014-11-04\\Detour_trial 15_wild_m_n16.csv",
   "avi_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Przegroda_dzien_2\\2014-11-04\\Detour_trial 15_wild_m_n16.avi",
-  "platform_reached_latency": null,
-  "platform_reached_latency_source": "unavailable_no_drop_time",
+  "platform_reached_latency": 10.400000000000002,
+  "platform_reached_latency_source": "override_inputs_end_time_minus_release_time",
   "platform_reached_time": 19.28,
   "platform_reached_latency_from_first_entry": null,
   "last_frame_time": 24.32,
-  "drop_time": null,
-  "release_time": null,
-  "analysis_start_time": null,
+  "drop_time": 7.88,
+  "release_time": 8.879999999999999,
+  "analysis_start_time": 9.879999999999999,
   "analysis_end_time": 18.630000000000003,
   "first_real_entry_time": null,
   "first_real_entry_latency": null,
@@ -34,5 +34,13 @@
     "recording": "Detour_trial 15_wild_m_n16.avi",
     "end_time": 19.28,
     "__source_result_csv": "C:\\Users\\jakub\\szczury\\nagrania\\result_3.csv"
-  }
+  },
+  "sidecar_json_path": "C:\\Users\\jakub\\szczury\\nagrania\\WWCPS\\Przegroda_dzien_2\\2014-11-04\\Detour_trial 15_wild_m_n16.json",
+  "sidecar_calculation_overrides": {
+    "drop_time": 7.88
+  },
+  "applied_calculation_overrides": {
+    "drop_time": 7.88
+  },
+  "sidecar_input_overrides": {}
 }

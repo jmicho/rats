@@ -25,9 +25,117 @@ import argparse
 import json
 import re
 from pathlib import Path
-from typing import Any, Optional, Tuple, List, Dict
+from typing import Any, Callable, Optional, Tuple, List, Dict
 
 import pandas as pd
+
+
+def _coerce_ring_events(value: Any) -> List[Any]:
+    if not isinstance(value, list):
+        raise TypeError("expected a JSON array")
+    return value
+
+
+INPUT_PARAM_SPECS: Dict[str, Callable[[Any], Any]] = {
+    "time_col": str,
+    "inside_col": str,
+    "release_time_delta": float,
+    "analysis_start_time_delta": float,
+    "result_end_time_subtract_s": float,
+    "min_state_change_duration": float,
+    "missing_latency_fallback_subtract_s": float,
+}
+
+CALCULATION_OVERRIDE_SPECS: Dict[str, Callable[[Any], Any]] = {
+    "drop_time": lambda v: None if v is None else float(v),
+    "release_time": lambda v: None if v is None else float(v),
+    "analysis_start_time": lambda v: None if v is None else float(v),
+    "analysis_end_time": lambda v: None if v is None else float(v),
+    "platform_reached_time": lambda v: None if v is None else float(v),
+    "platform_reached_latency": lambda v: None if v is None else float(v),
+    "platform_reached_latency_from_first_entry": (
+        lambda v: None if v is None else float(v)
+    ),
+    "first_real_entry_time": lambda v: None if v is None else float(v),
+    "first_real_entry_latency": lambda v: None if v is None else float(v),
+    "number_of_entries": int,
+    "time_spent_inside": float,
+    "ring_events": _coerce_ring_events,
+}
+
+
+def _normalize_config_key(key: Any) -> str:
+    return str(key).strip().replace("-", "_")
+
+
+def _load_sidecar_config(csv_path: Path) -> Dict[str, Any]:
+    sidecar_path = csv_path.with_suffix(".json")
+    if not sidecar_path.exists():
+        return {
+            "exists": False,
+            "path": str(sidecar_path.resolve()),
+            "input": {},
+            "override": {},
+        }
+
+    with sidecar_path.open("r", encoding="utf-8") as f:
+        data = json.load(f)
+
+    if not isinstance(data, dict):
+        raise ValueError(f"{sidecar_path}: expected a JSON object at top level")
+
+    out: Dict[str, Any] = {
+        "exists": True,
+        "path": str(sidecar_path.resolve()),
+    }
+    for section in ("input", "override"):
+        raw_section = data.get(section, {})
+        if raw_section is None:
+            raw_section = {}
+        if not isinstance(raw_section, dict):
+            raise ValueError(f"{sidecar_path}: '{section}' must be a JSON object")
+        out[section] = {
+            _normalize_config_key(key): value for key, value in raw_section.items()
+        }
+
+    return out
+
+
+def _coerce_named_values(
+    values: Dict[str, Any],
+    *,
+    allowed_specs: Dict[str, Callable[[Any], Any]],
+    source_path: str,
+    section_name: str,
+) -> Dict[str, Any]:
+    coerced: Dict[str, Any] = {}
+    for key, value in values.items():
+        if key not in allowed_specs:
+            allowed = ", ".join(sorted(allowed_specs))
+            raise ValueError(
+                f"{source_path}: unsupported key '{key}' in '{section_name}'. "
+                f"Allowed keys: {allowed}"
+            )
+        try:
+            coerced[key] = allowed_specs[key](value)
+        except Exception as exc:
+            raise ValueError(
+                f"{source_path}: invalid value for '{section_name}.{key}': {value!r}"
+            ) from exc
+    return coerced
+
+
+def _apply_calculation_override(
+    name: str,
+    value: Any,
+    overrides: Dict[str, Any],
+    *,
+    applied: Dict[str, Any],
+) -> Any:
+    if name not in overrides:
+        return value
+    applied[name] = overrides[name]
+    return overrides[name]
 
 
 def _first_time_where(
@@ -316,8 +424,12 @@ def process_csv(
     result_end_time_subtract_s: float,
     min_state_change_duration: float,
     missing_latency_fallback_subtract_s: float,
+    calculation_overrides: Optional[Dict[str, Any]] = None,
+    sidecar_path: Optional[str] = None,
 ) -> dict[str, Any]:
     df = pd.read_csv(csv_path)
+    calculation_overrides = calculation_overrides or {}
+    applied_calculation_overrides: Dict[str, Any] = {}
 
     # Extract trial/rat/group/key from CSV filename
     meta = _extract_trial_rat_group_key(csv_path)
@@ -351,37 +463,66 @@ def process_csv(
         if analysis_end_time < 0:
             analysis_end_time = 0.0
         platform_reached_time = None
-        latency_source = "fallback_last_frame_minus_subtract"
     else:
         platform_reached_time = float(end_time_from_csv)
         analysis_end_time = float(end_time_from_csv) - float(result_end_time_subtract_s)
-        latency_source = "end_time_from_result_csv"
+
+    platform_reached_time = _apply_calculation_override(
+        "platform_reached_time",
+        platform_reached_time,
+        calculation_overrides,
+        applied=applied_calculation_overrides,
+    )
+    analysis_end_time = _apply_calculation_override(
+        "analysis_end_time",
+        analysis_end_time,
+        calculation_overrides,
+        applied=applied_calculation_overrides,
+    )
 
     drop_time = _first_time_where(df, time_col, df[inside_col].eq(1))
+    drop_time = _apply_calculation_override(
+        "drop_time",
+        drop_time,
+        calculation_overrides,
+        applied=applied_calculation_overrides,
+    )
 
-    if drop_time is None:
-        release_time = None
-        analysis_start_time = None
-        platform_reached_latency = None
-        latency_source = "unavailable_no_drop_time"
+    release_time = None if drop_time is None else float(drop_time + release_time_delta)
+    release_time = _apply_calculation_override(
+        "release_time",
+        release_time,
+        calculation_overrides,
+        applied=applied_calculation_overrides,
+    )
+
+    analysis_start_time = (
+        None if release_time is None else float(release_time + analysis_start_time_delta)
+    )
+    analysis_start_time = _apply_calculation_override(
+        "analysis_start_time",
+        analysis_start_time,
+        calculation_overrides,
+        applied=applied_calculation_overrides,
+    )
+
+    if (
+        end_time_missing
+        and "analysis_end_time" not in calculation_overrides
+        and analysis_start_time is not None
+        and analysis_end_time is not None
+        and analysis_end_time < analysis_start_time
+    ):
+        analysis_end_time = float(last_frame_time)
+        if analysis_end_time < analysis_start_time:
+            analysis_end_time = float(analysis_start_time)
+
+    if analysis_start_time is None:
         first_real_entry_time = None
         number_of_entries = 0
         time_spent_inside = 0.0
         ring_events: List[Dict[str, Any]] = []
     else:
-        release_time = float(drop_time + release_time_delta)
-        analysis_start_time = float(release_time + analysis_start_time_delta)
-        if end_time_missing and analysis_end_time < analysis_start_time:
-            analysis_end_time = float(last_frame_time)
-            if analysis_end_time < analysis_start_time:
-                analysis_end_time = float(analysis_start_time)
-
-        if analysis_end_time is None or platform_reached_time is None:
-            platform_reached_latency = None
-        else:
-            platform_reached_latency = float(platform_reached_time - release_time)
-            latency_source = "end_time_minus_release_time"
-
         if analysis_end_time is None:
             first_real_entry_time = None
             number_of_entries = 0
@@ -399,14 +540,89 @@ def process_csv(
                 )
             )
 
+    first_real_entry_time = _apply_calculation_override(
+        "first_real_entry_time",
+        first_real_entry_time,
+        calculation_overrides,
+        applied=applied_calculation_overrides,
+    )
+    number_of_entries = _apply_calculation_override(
+        "number_of_entries",
+        int(number_of_entries),
+        calculation_overrides,
+        applied=applied_calculation_overrides,
+    )
+    time_spent_inside = _apply_calculation_override(
+        "time_spent_inside",
+        float(time_spent_inside),
+        calculation_overrides,
+        applied=applied_calculation_overrides,
+    )
+    ring_events = _apply_calculation_override(
+        "ring_events",
+        ring_events,
+        calculation_overrides,
+        applied=applied_calculation_overrides,
+    )
+
+    if release_time is None or platform_reached_time is None:
+        platform_reached_latency = None
+    else:
+        platform_reached_latency = float(platform_reached_time - release_time)
+    platform_reached_latency = _apply_calculation_override(
+        "platform_reached_latency",
+        platform_reached_latency,
+        calculation_overrides,
+        applied=applied_calculation_overrides,
+    )
+
     if platform_reached_time is None or first_real_entry_time is None:
         platform_reached_latency_from_first_entry = None
     else:
         platform_reached_latency_from_first_entry = float(
             platform_reached_time - first_real_entry_time
         )
+    platform_reached_latency_from_first_entry = _apply_calculation_override(
+        "platform_reached_latency_from_first_entry",
+        platform_reached_latency_from_first_entry,
+        calculation_overrides,
+        applied=applied_calculation_overrides,
+    )
 
-    return {
+    first_real_entry_latency = (
+        first_real_entry_time - analysis_start_time
+        if first_real_entry_time is not None and analysis_start_time is not None
+        else None
+    )
+    first_real_entry_latency = _apply_calculation_override(
+        "first_real_entry_latency",
+        first_real_entry_latency,
+        calculation_overrides,
+        applied=applied_calculation_overrides,
+    )
+
+    if "platform_reached_latency" in calculation_overrides:
+        latency_source = "override_platform_reached_latency"
+    elif release_time is None:
+        if "release_time" in calculation_overrides or "drop_time" in calculation_overrides:
+            latency_source = "unavailable_no_release_time"
+        else:
+            latency_source = "unavailable_no_drop_time"
+    elif platform_reached_time is None:
+        if "platform_reached_time" in calculation_overrides:
+            latency_source = "unavailable_no_platform_reached_time"
+        else:
+            latency_source = "fallback_last_frame_minus_subtract"
+    elif (
+        "platform_reached_time" in calculation_overrides
+        or "release_time" in calculation_overrides
+        or "drop_time" in calculation_overrides
+    ):
+        latency_source = "override_inputs_end_time_minus_release_time"
+    else:
+        latency_source = "end_time_minus_release_time"
+
+    result = {
         "file": csv_path.name,
         # extracted from filename
         "trial": meta["trial"],
@@ -425,11 +641,7 @@ def process_csv(
         "analysis_start_time": analysis_start_time,
         "analysis_end_time": analysis_end_time,
         "first_real_entry_time": first_real_entry_time,
-        "first_real_entry_latency": (
-            first_real_entry_time - analysis_start_time
-            if first_real_entry_time is not None and analysis_start_time is not None
-            else None
-        ),
+        "first_real_entry_latency": first_real_entry_latency,
         "number_of_entries": int(number_of_entries),
         "time_spent_inside": float(time_spent_inside),
         "ring_events": ring_events,
@@ -455,6 +667,17 @@ def process_csv(
             "__source_result_csv": match_row.get("__source_result_csv", None),
         },
     }
+
+    if (
+        sidecar_path is not None
+        or calculation_overrides
+        or applied_calculation_overrides
+    ):
+        result["sidecar_json_path"] = sidecar_path
+        result["sidecar_calculation_overrides"] = calculation_overrides
+        result["applied_calculation_overrides"] = applied_calculation_overrides
+
+    return result
 
 
 def main() -> int:
@@ -557,6 +780,9 @@ def main() -> int:
 
     failures = 0
     processed = 0
+    base_process_params = {
+        key: getattr(args, key) for key in INPUT_PARAM_SPECS
+    }
 
     for csv_path in trial_csvs:
         avi_path = csv_path.with_suffix(".avi")
@@ -564,18 +790,37 @@ def main() -> int:
             continue
 
         try:
+            sidecar_config = _load_sidecar_config(csv_path)
+            input_overrides = _coerce_named_values(
+                sidecar_config["input"],
+                allowed_specs=INPUT_PARAM_SPECS,
+                source_path=sidecar_config["path"],
+                section_name="input",
+            )
+            calculation_overrides = _coerce_named_values(
+                sidecar_config["override"],
+                allowed_specs=CALCULATION_OVERRIDE_SPECS,
+                source_path=sidecar_config["path"],
+                section_name="override",
+            )
+            process_params = dict(base_process_params)
+            process_params.update(input_overrides)
+            include_sidecar_metadata = (
+                sidecar_config["exists"]
+                or bool(input_overrides)
+                or bool(calculation_overrides)
+            )
+
             result = process_csv(
                 csv_path,
                 avi_path,
                 results_df=results_df,
-                time_col=args.time_col,
-                inside_col=args.inside_col,
-                release_time_delta=args.release_time_delta,
-                analysis_start_time_delta=args.analysis_start_time_delta,
-                result_end_time_subtract_s=args.result_end_time_subtract_s,
-                min_state_change_duration=args.min_state_change_duration,
-                missing_latency_fallback_subtract_s=args.missing_latency_fallback_subtract_s,
+                calculation_overrides=calculation_overrides,
+                sidecar_path=sidecar_config["path"] if include_sidecar_metadata else None,
+                **process_params,
             )
+            if include_sidecar_metadata:
+                result["sidecar_input_overrides"] = input_overrides
 
             out_path = csv_path.with_name(f"{csv_path.stem}_results.json")
             with out_path.open("w", encoding="utf-8") as f:
