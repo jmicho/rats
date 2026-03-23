@@ -18,10 +18,10 @@ Extracted columns:
 - analysis_start_time
 - analysis_end_time
 - platform_reached_latency
-- platform_reached (1 if platform_reached_latency exists, else 0)
+- platform_reached (1 if platform_reached_time exists, else 0)
 - first_real_entry_time
 - first_real_entry_latency
-- entered_wallzone (1 if first_real_entry_latency exists, else 0)
+- entered_wallzone (1 if number_of_entries > 0, else 0)
 - number_of_entries
 - time_spent_inside
 """
@@ -68,9 +68,11 @@ def entered_wallzone_flag(value: Any) -> int:
     if value is None:
         return 0
     try:
-        return 0 if pd.isna(value) else 1
+        if pd.isna(value):
+            return 0
+        return 1 if float(value) > 0 else 0
     except Exception:
-        return 1
+        return 0
 
 
 def load_one(json_path: Path) -> Dict[str, Any]:
@@ -88,10 +90,10 @@ def load_one(json_path: Path) -> Dict[str, Any]:
         row[k] = data.get(k, None)
 
     row["platform_reached"] = platform_reached_flag(
-        row.get("platform_reached_latency")
+        data.get("platform_reached_time", None)
     )
     row["entered_wallzone"] = entered_wallzone_flag(
-        row.get("first_real_entry_latency")
+        row.get("number_of_entries")
     )
 
     return row

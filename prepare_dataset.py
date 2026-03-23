@@ -12,9 +12,9 @@ Row key:
 - sample taxonomy (group + rat; all trials for the same sample end up in one row)
 
 Per-trial columns (tX where X is the trial number):
-- platform_reached_tX (1 if platform_reached_latency exists, else 0)
+- platform_reached_tX (1 if platform_reached_time exists, else 0)
 - platform_reached_latency_tX
-- entered_wallzone_tX (1 if first_real_entry_latency exists, else 0)
+- entered_wallzone_tX (1 if number_of_entries > 0, else 0)
 - first_real_entry_latency_tX
 - number_of_entries_tX
 - time_spent_inside_tX
@@ -69,6 +69,13 @@ def load_json(path: Path) -> Dict[str, Any]:
 
 
 def compute_first_real_entry_latency(data: Dict[str, Any]) -> Optional[float]:
+    try:
+        stored = data.get("first_real_entry_latency", None)
+        if stored is not None and not pd.isna(stored):
+            return float(stored)
+    except Exception:
+        pass
+
     fr = data.get("first_real_entry_time", None)
     ast = data.get("analysis_start_time", None)
     if fr is None or ast is None:
@@ -81,6 +88,16 @@ def compute_first_real_entry_latency(data: Dict[str, Any]) -> Optional[float]:
 
 def compute_platform_reached_latency_value(data: Dict[str, Any]) -> Optional[float]:
     v = data.get("platform_reached_latency", None)
+    if v is None:
+        return None
+    try:
+        return float(v)
+    except Exception:
+        return None
+
+
+def compute_platform_reached_time_value(data: Dict[str, Any]) -> Optional[float]:
+    v = data.get("platform_reached_time", None)
     if v is None:
         return None
     try:
@@ -175,6 +192,17 @@ def metric_exists_label(value: Any) -> int:
         return 1
 
 
+def entered_wallzone_label(value: Any) -> int:
+    if value is None:
+        return 0
+    try:
+        if pd.isna(value):
+            return 0
+        return 1 if float(value) > 0 else 0
+    except Exception:
+        return 0
+
+
 def parse_missing_value(value: str) -> Any:
     s = value.strip()
     if re.fullmatch(r"[+-]?\d+", s):
@@ -259,6 +287,7 @@ def main() -> int:
             sample_id, metadata, trial_n = extract_sample_identity(p, data)
 
             metrics = {
+                "platform_reached_time": compute_platform_reached_time_value(data),
                 "platform_reached_latency": compute_platform_reached_latency_value(
                     data
                 ),
@@ -316,23 +345,25 @@ def main() -> int:
         # Per-trial columns ONLY for non-averaged trials
         for t in non_averaged_trials:
             tm = data_map[sample_id].get(t)
+            platform_reached_time = (
+                None if tm is None else tm.get("platform_reached_time")
+            )
             platform_reached_latency = (
                 None if tm is None else tm.get("platform_reached_latency")
             )
             row[f"platform_reached_t{t}"] = metric_exists_label(
-                platform_reached_latency
+                platform_reached_time
             )
             row[f"platform_reached_latency_t{t}"] = platform_reached_latency
+            number_of_entries = None if tm is None else tm.get("number_of_entries")
             first_real_entry_latency = (
                 None if tm is None else tm.get("first_real_entry_latency")
             )
-            row[f"entered_wallzone_t{t}"] = metric_exists_label(
-                first_real_entry_latency
+            row[f"entered_wallzone_t{t}"] = entered_wallzone_label(
+                number_of_entries
             )
             row[f"first_real_entry_latency_t{t}"] = first_real_entry_latency
-            row[f"number_of_entries_t{t}"] = (
-                None if tm is None else tm.get("number_of_entries")
-            )
+            row[f"number_of_entries_t{t}"] = number_of_entries
             row[f"time_spent_inside_t{t}"] = (
                 None if tm is None else tm.get("time_spent_inside")
             )
@@ -340,6 +371,19 @@ def main() -> int:
         # Averaged columns for requested ranges
         for a, b in sorted(avg_ranges, key=lambda x: (x[0], x[1])):
             trials_in_range = list(range(a, b + 1))
+            platform_reached_time_vals: List[Any] = []
+            for t in trials_in_range:
+                tm = data_map[sample_id].get(t)
+                platform_reached_time_vals.append(
+                    None if tm is None else tm.get("platform_reached_time")
+                )
+            averaged_platform_reached_time = mean_ignore_missing(
+                platform_reached_time_vals
+            )
+            row[f"platform_reached_t{a}_to_t{b}"] = metric_exists_label(
+                averaged_platform_reached_time
+            )
+
             for metric in METRICS_ORDER:
                 vals: List[Any] = []
                 for t in trials_in_range:
@@ -347,12 +391,8 @@ def main() -> int:
                     value = None if tm is None else tm.get(metric)
                     vals.append(value)
                 averaged_value = mean_ignore_missing(vals)
-                if metric == "platform_reached_latency":
-                    row[f"platform_reached_t{a}_to_t{b}"] = metric_exists_label(
-                        averaged_value
-                    )
-                if metric == "first_real_entry_latency":
-                    row[f"entered_wallzone_t{a}_to_t{b}"] = metric_exists_label(
+                if metric == "number_of_entries":
+                    row[f"entered_wallzone_t{a}_to_t{b}"] = entered_wallzone_label(
                         averaged_value
                     )
                 row[f"{metric}_t{a}_to_t{b}"] = averaged_value
