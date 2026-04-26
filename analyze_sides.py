@@ -797,6 +797,7 @@ def main() -> None:
         "skipped_missing_per_frame_csv": 0,
     }
     output_rows: List[Dict[str, Any]] = []
+    missing_result_paths: List[str] = []
 
     for locations_path in locations_files:
         schema = detect_schema(locations_path)
@@ -820,6 +821,7 @@ def main() -> None:
                 output_rows.append(output_row)
         elif status == "missing_result":
             counts["skipped_missing_result"] += 1
+            missing_result_paths.append(str(locations_path))
             if args.verbose:
                 print(f"Skipped missing results.json: {locations_path}")
         elif status == "missing_analysis":
@@ -839,6 +841,10 @@ def main() -> None:
     print(f"Processed: {counts['processed']}")
     print(f"Skipped old-schema: {counts['skipped_old_schema']}")
     print(f"Skipped missing result files: {counts['skipped_missing_result']}")
+    if missing_result_paths:
+        print("Missing result matches:")
+        for path in missing_result_paths:
+            print(f"  {path}")
     print(f"Skipped missing analysis files: {counts['skipped_missing_analysis']}")
     print(
         "Skipped missing per-frame CSV files: "
